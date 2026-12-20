@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatOS — 32-bit Операционная Система</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --accent-color: #58a6ff;
+            --accent-hover: #3182ce;
+            --badge-bg: rgba(88, 166, 255, 0.15);
+            --warning-bg: rgba(210, 153, 34, 0.15);
+            --warning-text: #e3b341;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .github-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .github-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 70px 0 50px;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: var(--badge-bg);
+            color: var(--accent-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(88, 166, 255, 0.3);
+        }
+
+        .badge.closed-source {
+            background-color: var(--warning-bg);
+            color: var(--warning-text);
+            border-color: rgba(210, 153, 34, 0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 35px;
+        }
+
+        /* Download Buttons */
+        .download-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .download-title {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            min-width: 220px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #0d1117;
+        }
+
+        .btn-primary:hover {
+            background-color: #79b8ff;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: #21262d;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #30363d;
+            border-color: #8b949e;
+            transform: translateY(-1px);
+        }
+
+        .file-meta {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Features & Specs */
+        .grid-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .card p, .card li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .card li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* Terminal Preview */
+        .terminal {
+            background-color: #010409;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.9rem;
+            color: #c9d1d9;
+            margin: 20px 0 50px;
+            overflow-x: auto;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .cmd-prompt { color: #3fb950; }
+        .cmd-comment { color: #8b949e; }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            padding: 25px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">🐱</span>
+                <span>CatOS</span>
+            </a>
+            <!-- Замените ссылку на ваш профиль или репозиторий -->
+            <a href="https://github.com" target="_blank" class="github-link">
+                Репозиторий на GitHub ↗
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="badges">
+                <span class="badge">x86 / 32-bit</span>
+                <span class="badge">ISO &amp; IMG образы</span>
+                <span class="badge closed-source">🔒 Closed Source (Proprietary)</span>
+            </div>
+            <h1>CatOS</h1>
+            <p class="subtitle">
+                Легковесная 32-битная операционная система. Готова к запуску на реальном железе и в виртуальных машинах.
+            </p>
+
+            <div class="download-box">
+                <div class="download-title">Скачать актуальный релиз (v1.0)</div>
+                <div class="btn-group">
+                    <!-- Укажите прямые ссылки на файлы в разделе Releases вашего репозитория -->
+                    <a href="https://github.com" class="btn btn-primary">
+                        💿 Скачать .ISO (Live / CD)
+                    </a>
+                    <a href="https://github.com" class="btn btn-secondary">
+                        💾 Скачать .IMG (Raw / USB)
+                    </a>
+                </div>
+                <div class="file-meta">
+                    Архитектура: i386 / x86 (32-bit) • Распространяется в бинарном виде
+                </div>
+            </div>
+        </section>
+
+        <section class="grid-section">
+            <div class="card">
+                <h3>⚙️ Системные требования</h3>
+                <ul>
+                    <li><strong>Процессор:</strong> x86 (32-bit, i386 и выше)</li>
+                    <li><strong>ОЗУ:</strong> от 32 МБ RAM</li>
+                    <li><strong>Загрузка:</strong> Legacy BIOS / эмуляторы</li>
+                    <li><strong>Носитель:</strong> CD-ROM (.iso) или USB/Floppy/HDD (.img)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🚀 Способы запуска</h3>
+                <ul>
+                    <li><strong>QEMU / Bochs:</strong> прямой запуск образа без установки</li>
+                    <li><strong>VirtualBox / VMware:</strong> создание 32-битной ВМ с подключением ISO</li>
+                    <li><strong>Реальный ПК:</strong> запись <code>.img</code> через Rufus или <code>dd</code></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>📜 Лицензия и код</h3>
+                <p>
